@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffd6e0, #caffbf);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 350px;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      color: #ff6b81;
+    }
+
+    .photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 10px 0;
+      border: 4px solid #ffd6e0;
+    }
+
+    .cake {
+      font-size: 50px;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      50% { transform: translateY(-8px); }
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #ff8fab;
+      color: white;
+      cursor: pointer;
+    }
+
+    .msg {
+      display: none;
+      margin-top: 10px;
+      color: #ff6b81;
+      font-weight: bold;
+    }
+
+    .hearts {
+      position: absolute;
+      animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh); opacity: 1; }
+      to { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<div class="card">
+  <h1>Happy Birthday 🎉</h1>
+
+
+
+  <!-- FOTO -->
+  <img src="behel.jpg.jpg" class="photo">
+
+  <div class="cake">🎂</div>
+
+  <p>Semoga harimu penuh kebahagiaan dan hal manis 💕</p>
+
+  <button onclick="showMsg()">Klik aku 💌</button>
+
+  <p class="msg" id="msg">
+    Kamu itu spesial banget, jangan pernah lupa ya 💖✨
+  </p>
+
+  <!-- MUSIK -->
+  <audio id="music" autoplay loop>
+    <source src="laguultah.mp3.mp3" type="audio/mpeg">
+  </audio>
+
+</div>
+
+<script>
+  function showMsg() {
+    document.getElementById("msg").style.display = "block";
+    document.getElementById("music").play();
+  }
+
+  // efek hati
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.classList.add("hearts");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+  }, 400);
+</script>
+
+</body>
+</html>
